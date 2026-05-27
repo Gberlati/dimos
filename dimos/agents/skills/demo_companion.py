@@ -13,12 +13,11 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-from dimos.agents.mcp.mcp_client import McpClient
-from dimos.agents.mcp.mcp_server import McpServer
-from dimos.agents.skills.demo_calculator_skill import DemoCalculatorSkill
 from dimos.core.coordination.blueprints import autoconnect
+from dimos.robot.unitree.go2.blueprints.agentic._common_agentic import _common_agentic
+from dimos.robot.unitree.go2.blueprints.smart.unitree_go2_spatial import unitree_go2_spatial
 
-demo_skill = autoconnect(
-    McpServer.blueprint(),
-    McpClient.blueprint(),
+demo_companion = autoconnect(
+    _common_agentic,
+    unitree_go2_spatial
 )
